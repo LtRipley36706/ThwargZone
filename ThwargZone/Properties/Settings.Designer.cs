@@ -130,5 +130,17 @@ namespace ThwargZone.Properties {
                 this["RememberServerSelection"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string DecalInjectLocation {
+            get {
+                return ((string)(this["DecalInjectLocation"]));
+            }
+            set {
+                this["DecalInjectLocation"] = value;
+            }
+        }
     }
 }
