@@ -7,7 +7,7 @@
         xmlns:anim="https://github.com/whistyun/AnimatedImage.Wpf"
         d:DataContext="{d:DesignInstance Type=local:ServerSelectionViewModel}"
         mc:Ignorable="d"
-        Title="ThwargZone - Server Selection" Height="800" Width="800"
+        Title="ThwargZone - Asheron's Call QuickLaunch Play Page" Height="800" Width="800"
         WindowStyle="None"
         ResizeMode="CanMinimize"
         AllowsTransparency="False"
