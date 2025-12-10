@@ -5,261 +5,102 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ThwargZone"
         xmlns:anim="https://github.com/whistyun/AnimatedImage.Wpf"
+        d:DataContext="{d:DesignInstance Type=local:GameLauncherViewModel}"
         mc:Ignorable="d"
-        Title="ThwargZone for Asheron's Call" Height="402" Width="640" 
-        WindowStyle="None" ResizeMode="NoResize"
-        AllowsTransparency="False"
-        Icon="/Assets/Icon15.ico">
-    <Grid Background="Black">
-        <Grid.Resources>
-            <ImageBrush x:Key="PlayButton" ImageSource="/Assets/Play.jpg" />
-            <ImageBrush x:Key="PlayButtonHover" ImageSource="/Assets/Play_Hovered.jpg" />
-            <ImageBrush x:Key="PlayButtonClicked" ImageSource="/Assets/Play_Clicked.jpg" />
-
-            <!-- Slim transparent scrollbar style -->
-            <Style x:Key="SlimTransparentScrollBar" TargetType="ScrollBar">
-                <Setter Property="Width" Value="8"/>
-                <Setter Property="Background" Value="Transparent"/>
-                <Setter Property="Opacity" Value="0.3"/>
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="ScrollBar">
-                            <Grid>
-                                <Track Name="PART_Track" IsDirectionReversed="True">
-                                    <Track.Thumb>
-                                        <Thumb>
-                                            <Thumb.Style>
-                                                <Style TargetType="Thumb">
-                                                    <Setter Property="Background" Value="#999999"/>
-                                                    <Setter Property="BorderThickness" Value="0"/>
-                                                    <Setter Property="Template">
-                                                        <Setter.Value>
-                                                            <ControlTemplate TargetType="Thumb">
-                                                                <Border Background="{TemplateBinding Background}"
-                                                                        CornerRadius="4"/>
-                                                            </ControlTemplate>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                    <Style.Triggers>
-                                                        <Trigger Property="IsMouseOver" Value="True">
-                                                            <Setter Property="Background" Value="#CCCCCC"/>
-                                                        </Trigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Thumb.Style>
-                                        </Thumb>
-                                    </Track.Thumb>
-                                </Track>
-                            </Grid>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-
-            <Style x:Key="TransparentScrollViewer" TargetType="ScrollViewer">
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="ScrollViewer">
-                            <Grid>
-                                <ScrollContentPresenter Margin="0,0,10,0" />
-                                <ScrollBar x:Name="PART_VerticalScrollBar"
-                                          Style="{StaticResource SlimTransparentScrollBar}"
-                                          Orientation="Vertical"
-                                          HorizontalAlignment="Right"
-                                          Maximum="{TemplateBinding ScrollableHeight}"
-                                          ViewportSize="{TemplateBinding ViewportHeight}"
-                                          Value="{TemplateBinding VerticalOffset}"
-                                          Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
-                            </Grid>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-
-            <!-- Image-only button template -->
-            <Style x:Key="ImageOnlyButton" TargetType="Button">
-                <Setter Property="OverridesDefaultStyle" Value="True"/>
-                <Setter Property="Focusable" Value="False"/>
-                <Setter Property="BorderBrush" Value="Transparent"/>
-                <Setter Property="BorderThickness" Value="0"/>
-                <Setter Property="Background" Value="{StaticResource PlayButton}"/>
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"/>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-                <Style.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="{StaticResource PlayButtonHover}" />
-                    </Trigger>
-                    <Trigger Property="IsPressed" Value="True">
-                        <Setter Property="Background" Value="{StaticResource PlayButtonClicked}" />
-                    </Trigger>
-                </Style.Triggers>
-            </Style>
-        </Grid.Resources>
+        Title="ThwargZone - Asheron's Call" Height="385" Width="605" 
+        MaxHeight="385" MaxWidth="605" 
+        MinHeight="385" MinWidth="605"
+        WindowStyle="ThreeDBorderWindow" ResizeMode="CanMinimize"
+        Icon="/Assets/Icon16.ico">
+    <Window.DataContext>
+        <local:GameLauncherViewModel/>
+    </Window.DataContext>
+    <Grid Background="Black" Margin="0,0,0,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="120"></ColumnDefinition>
+            <ColumnDefinition Width="470"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="22px"></RowDefinition>
-            <RowDefinition Height="20px"></RowDefinition>
-            <RowDefinition Height="42px"></RowDefinition>
-            <RowDefinition></RowDefinition>
+            <RowDefinition Height="20"></RowDefinition>
+            <RowDefinition Height="60"></RowDefinition>
+            <RowDefinition Height="350"></RowDefinition>
         </Grid.RowDefinitions>
-
-        <!-- Custom Title Bar -->
-        <Border Grid.Row="0" Background="#010880" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Icon and Title -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0,0,0">
-                    <Image Source="/Assets/Icon15.ico" Width="16" Height="16" Margin="0,0,5,0"/>
-                    <TextBlock x:Name="TitleText" 
-                               Text="ThwargZone for Asheron's Call" 
-                               Foreground="White"
-                               FontSize="12"
-                               FontWeight="Bold"
-                               VerticalAlignment="Center"/>
-                </StackPanel>
-
-                <!-- Window Buttons -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,5,0">
-                    <!-- Minimize Button -->
-                    <Button Width="16" Height="16"
-                            Click="MinimizeButton_Click"
-                            Cursor="Hand"
-                            Margin="0,0,2,0">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Background" Value="#ECE9D8"/>
-                                <Setter Property="BorderBrush" Value="#003C74"/>
-                                <Setter Property="BorderThickness" Value="1"/>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="border"
-                                                    Background="{TemplateBinding Background}"
-                                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}">
-                                                <Border.Effect>
-                                                    <DropShadowEffect BlurRadius="0" ShadowDepth="1" 
-                                                                      Direction="315" Color="White" Opacity="0.8"/>
-                                                </Border.Effect>
-                                                <Grid>
-                                                    <Rectangle Width="6" Height="2" Fill="Black" 
-                                                               VerticalAlignment="Center" Margin="0,1,0,0"/>
-                                                </Grid>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="#F6F4EC"/>
-                                                </Trigger>
-                                                <Trigger Property="IsPressed" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="#D4D0C8"/>
-                                                    <Setter TargetName="border" Property="BorderBrush" Value="#003C74"/>
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </Button.Style>
-                    </Button>
-
-                    <!-- Close Button -->
-                    <Button Width="16" Height="16"
-                            Click="CloseButton_Click"
-                            Cursor="Hand">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Background" Value="#ECE9D8"/>
-                                <Setter Property="BorderBrush" Value="#003C74"/>
-                                <Setter Property="BorderThickness" Value="1"/>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="border"
-                                                    Background="{TemplateBinding Background}"
-                                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}">
-                                                <Border.Effect>
-                                                    <DropShadowEffect BlurRadius="0" ShadowDepth="1" 
-                                                                      Direction="315" Color="White" Opacity="0.8"/>
-                                                </Border.Effect>
-                                                <Grid>
-                                                    <Path Data="M 0,0 L 5,5 M 0,5 L 5,0" 
-                                                          Stroke="Black" 
-                                                          StrokeThickness="1.2"
-                                                          HorizontalAlignment="Center" 
-                                                          VerticalAlignment="Center"
-                                                          Margin="0,0,0,0"/>
-                                                </Grid>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="#F6F4EC"/>
-                                                </Trigger>
-                                                <Trigger Property="IsPressed" Value="True">
-                                                    <Setter TargetName="border" Property="Background" Value="#D4D0C8"/>
-                                                    <Setter TargetName="border" Property="BorderBrush" Value="#003C74"/>
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </Button.Style>
-                    </Button>
-                </StackPanel>
-            </Grid>
-        </Border>
-        <Menu Grid.Row="1" Background="#908E91">
-            <MenuItem Header="_Room" FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D">
-                <MenuItem Header="Server Selection" FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D"
-                          Command="{Binding ServerSelectionCommand}" />
+        <Menu Grid.ColumnSpan="2" Background="LightGray" Margin="0,0,0,0">
+            <MenuItem Header="_Room">
+                <MenuItem Header="E_xit" Click="CloseButton_Click"></MenuItem>
+                <Separator />
+                <MenuItem Header="Server Selection" Command="{Binding ServerSelectionCommand}"></MenuItem>
             </MenuItem>
-            <MenuItem Header="_Zone" FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D">
-                <MenuItem Header="Select Game Location" FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D"
-                          Command="{Binding GameLocationCommand}" />
-                <MenuItem Header="User Account" FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D"
-                          Command="{Binding UserAccountCommand}" />
+            <MenuItem Header="_Zone">
+                <MenuItem Header="_Contact Sysop..." IsEnabled="False"></MenuItem>
+                <Separator />
+                <MenuItem Header="_Send ZoneMessage..." IsEnabled="False"></MenuItem>
+                <MenuItem Header="View _Profiles..." IsEnabled="False"></MenuItem>
+                <Separator />
+                <MenuItem Header="Select Game Location" Command="{Binding GameLocationCommand}"></MenuItem>
+                <MenuItem Header="User Account" Command="{Binding UserAccountCommand}"></MenuItem>
             </MenuItem>
-            <MenuItem Header="_Help" FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D">
-                <MenuItem Header="Inject Decal" 
-                          FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D"
-                          IsCheckable="True"
-                          IsChecked="{Binding InjectDecal, Mode=TwoWay}"/>
-                <MenuItem Header="Remember Server Selection" 
-                          FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D"
-                          IsCheckable="True"
-                          IsChecked="{Binding RememberServerSelection, Mode=TwoWay}"/>
-                <MenuItem Header="Manage Custom Servers" 
-                          FontStyle="Italic" FontWeight="Bold" Foreground="#1F235D"
-                          Command="{Binding ManageCustomServersCommand}"/>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_Help" InputGestureText="F1" IsEnabled="False"></MenuItem>
+                <MenuItem Header="_Code Of Conduct" IsEnabled="False"></MenuItem>
+                <Separator />
+                <MenuItem Header="_About Room" IsEnabled="False"></MenuItem>
+                <Separator />
+                <MenuItem Header="Inject Decal" IsCheckable="True" IsChecked="{Binding InjectDecal, Mode=TwoWay}"></MenuItem>
+                <MenuItem Header="Remember Server Selection" IsCheckable="True" IsChecked="{Binding RememberServerSelection, Mode=TwoWay}"></MenuItem>
+                <MenuItem Header="Manage Custom Servers" Command="{Binding ManageCustomServersCommand}"></MenuItem>
             </MenuItem>
         </Menu>
-        <Image Grid.Row="2" x:Name="imgZoneHeader" Source="/Assets/ZONELOGO.bmp" HorizontalAlignment="Left" VerticalAlignment="Center" Height="60"/>
-        <Image Grid.Row="2" x:Name="imgBannerAd" Margin="120,0,0,0" 
-               anim:ImageBehavior.AnimatedSource="/Assets/BANNERAD.gif" VerticalAlignment="Center" HorizontalAlignment="Left" Height="42" />
-        <Image Grid.Row="3" x:Name="imgBackgroundImage" HorizontalAlignment="Left" Source="{Binding BackgroundImageSource}" Height="350px" Width="560px"></Image>
-        <ScrollViewer Grid.Row="3" Margin="216,30,189,173"
-                      Style="{StaticResource TransparentScrollViewer}"
-                      VerticalScrollBarVisibility="Auto">
-            <TextBlock x:Name="txtDescription" FontFamily="Times New Roman" FontSize="12px" FontWeight="Bold" TextWrapping="Wrap" Text="{Binding ServerDescription}">
-            </TextBlock>
-        </ScrollViewer>
-        <Button Grid.Row="3"
-            Height="83"
-            Width="155"
-            Margin="339,175,146,14"
-            Style="{StaticResource ImageOnlyButton}"
-            Command="{Binding PlayCommand}"/>
+        <Image Grid.Row="1" Grid.Column="0" x:Name="imgZoneHeader" Source="/Assets/ZONELOGO.bmp" Stretch="UniformToFill" Height="60" Width="120" Margin="0,0,0,0"/>
+        <Image Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" x:Name="imgBannerAd" anim:ImageBehavior.AnimatedSource="/Assets/BANNERAD.gif" HorizontalAlignment="Left" VerticalAlignment="Center" Height="60" Width="468" Stretch="UniformToFill" Margin="0,0,0,0"/>
+        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" x:Name="imgBackgroundImageGrid">
+            <Grid.Background>
+                <ImageBrush x:Name="imgBackgroundImage" ImageSource="/Assets/Bitmap2614.bmp" Stretch="Uniform" AlignmentX="Left" AlignmentY="Top"/>
+            </Grid.Background>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220px"></ColumnDefinition>
+                <ColumnDefinition Width="220px"></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="37"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="25"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.Resources>
+            </Grid.Resources>
+
+            <!--<TextBlock Grid.Column="1" Grid.Row="2"
+                FontSize="10" FontFamily="Tahoma" FontWeight="Bold" 
+                Foreground="Black" 
+                TextWrapping="Wrap"
+                Margin="0,0,0,0"
+                Cursor="IBeam"
+                Text="{Binding ServerDescription, FallbackValue='The quick brown fox jumped over the lazy river. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'}">
+            </TextBlock>-->
+
+            <ScrollViewer Grid.Column="1" Grid.Row="2" x:Name="txtScrollViewer" VerticalScrollBarVisibility="Auto">
+                <TextBlock
+                    FontSize="10" FontFamily="Tahoma" FontWeight="Bold" 
+                    Foreground="Black" 
+                    TextWrapping="Wrap"
+                    Margin="0,0,0,0"
+                    Cursor="IBeam"
+                    Text="{Binding ServerDescription, FallbackValue='The quick brown fox jumped over the lazy river. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'}">
+                </TextBlock>
+            </ScrollViewer>
+
+            <Image Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" x:Name="imgButton" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="None" Margin="110,0,0,0">
+                <Image.Source>
+                    <CroppedBitmap Source="/Assets/Bitmap2615.bmp" SourceRect="465,0,155,83"/>
+                </Image.Source>
+            </Image>
+
+        </Grid>
     </Grid>
 </Window>
 

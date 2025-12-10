@@ -5,257 +5,371 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ThwargZone"
         xmlns:anim="https://github.com/whistyun/AnimatedImage.Wpf"
+        d:DataContext="{d:DesignInstance Type=local:ServerSelectionViewModel}"
         mc:Ignorable="d"
-        Title="ThwargZone - Server Selection" Height="800" Width="800"
+        Title="ThwargZone - Asheron's Call QuickLaunch Play Page" Height="800" Width="800"
         WindowStyle="None"
         ResizeMode="CanMinimize"
         AllowsTransparency="False"
         Icon="/Assets/ThwargLogo.ico">
 
-    <Grid MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <Grid Height="800" Width="800" MouseLeftButtonDown="Window_MouseLeftButtonDown">
         <!-- Background image -->
         <Grid.Background>
-            <ImageBrush ImageSource="/Assets/ac_mini_bg.gif" Stretch="UniformToFill" />
+            <ImageBrush ImageSource="/Assets/ac_mini_bg.gif" Stretch="None" AlignmentX="Left" AlignmentY="Top"/>
         </Grid.Background>
+        
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200px"></ColumnDefinition>
+            <ColumnDefinition Width="223px"></ColumnDefinition>
+            <ColumnDefinition Width="385px"></ColumnDefinition>
             <ColumnDefinition></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="80"/>
+            <RowDefinition Height="65"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
         <!-- Header: MSN Gaming Zone Logo -->
-        <Image Grid.Row="0" Grid.Column="0"
-           Source="/Assets/ac_zlogo.gif" 
-           HorizontalAlignment="Left" 
-           VerticalAlignment="Center"
-           Margin="20,20,0,0"
-           Stretch="Uniform"
-           MaxHeight="60"/>
+        <Image Grid.Column="0"
+            Source="/Assets/ac_zlogo.gif" 
+            HorizontalAlignment="Left" 
+            Margin="0,0,0,0"
+            Stretch="None"/>
 
         <!-- Header: Asheron's Call Logo -->
-        <Image Grid.Row="0" Grid.Column="1"
-               Source="/Assets/ac_ltype.gif" 
-               HorizontalAlignment="Left" 
-               VerticalAlignment="Center"
-               Margin="20,20,0,0"
-               Stretch="Uniform"
-               MaxHeight="60"/>
+        <Image Grid.Column="1"
+            Source="/Assets/ac_ltype.gif" 
+            HorizontalAlignment="Left" 
+            Margin="0,0,0,0"
+            Stretch="None"/>
 
         <!-- Underline for first row -->
         <Rectangle Grid.Row="0" Grid.ColumnSpan="2"
-                   Height="1" 
-                   Fill="#CC9900" 
-                   VerticalAlignment="Bottom" 
-                   Margin="0,0,0,0"/>
-
-        <!-- Header: Combined Logo -->
-        <Image x:Name="TipsImage"
-               Grid.Row="1" Grid.Column="0"
-               anim:ImageBehavior.AnimatedSource="/Assets/Combined.gif"
-               HorizontalAlignment="Left" 
-               VerticalAlignment="Center"
-               Margin="20,20,0,0"
-               Stretch="Uniform"
-               />
-
-        <!-- First Announcement -->
-        <Border Grid.Row="1" Margin="20,10,20,5" Padding="15" Grid.Column="1">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Bird Icon -->
-                <Image Grid.Column="0" Width="40" Height="40" Source="/Assets/eyca01.gif" Margin="0,0,15,0" Stretch="Uniform"/>
-
-                <StackPanel Grid.Column="1">
-                    <TextBlock Text="Return to Dereth - Forever Free" 
-                               FontWeight="Bold" 
-                               FontSize="14" 
-                               Foreground="#FFFFCC" 
-                               TextDecorations="Underline"/>
-                    <TextBlock Text="After years of loud, noisy, complaining fans, Asheron's Call lives again. Thanks to passionate fans and community-driven emulation, players can once more explore Dereth exactly as they remember it - for free, forever. No subscriptions, no paywalls, just pure adventure. Whether you're rekindling old memories or discovering the magic for the first time, the world of Asheron's Call awaits, hosted on fully emulated servers maintained by the community that refused to let it fade away."
-                               FontSize="12" 
-                               Foreground="#CC9900" 
-                               TextWrapping="Wrap" 
-                               Margin="0,5,0,0"/>
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <!-- Header: Newsletter Logo -->
-        <Image Grid.Row="2" Grid.Column="0"
-           Source="/Assets/nwsltr.gif" 
-           HorizontalAlignment="Left" 
-           VerticalAlignment="Center"
-           Margin="20,20,0,0"
-           Stretch="Uniform"
-           />
+            Height=".8" 
+            Fill="#996600" 
+            VerticalAlignment="Bottom" 
+            Margin="0,0,0,0"/>
         
-        <!-- Second Announcement -->
-        <Border Grid.Row="2" Margin="20,5,20,10" Padding="15" Grid.Column="1">
+        <!-- Left Column (GFX Links) -->
+        <Border Grid.Row="1" Margin="0,0,0,0" Padding="50,16" Grid.Column="0" Grid.RowSpan="2">
+            <Grid>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <!-- Header: Combined Logo -->
+                    <Image x:Name="TipsImage"
+                        Grid.Row="1" Grid.Column="0"
+                        anim:ImageBehavior.AnimatedSource="/Assets/Combined.gif"
+                        HorizontalAlignment="Left" 
+                        VerticalAlignment="Top"
+                        Width="120"
+                        Height="90"
+                        Margin="0,0,0,0"
+                        Stretch="None"
+                        Cursor="Hand" 
+                    />
+
+                    <!-- Header: Newsletter Logo -->
+                    <Image Grid.Row="1" Grid.Column="0"
+                        Source="/Assets/nwsltr.gif" 
+                            HorizontalAlignment="Left" 
+                            VerticalAlignment="Top"
+                            Width="120"
+                            Height="60"
+                            Margin="0,16,0,0"
+                            Stretch="None"
+                            Cursor="Hand"
+                    />
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Right Column (Text Links) -->
+        <Border Grid.Row="1" Margin="0,0,0,0" Padding="0,0" Grid.Column="1">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="56px"></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
                 </Grid.ColumnDefinitions>
 
-                <!-- Crab Icon -->
-                <Image Grid.Column="0" Width="40" Height="40" Source="/Assets/eyca02.gif" Margin="0,0,15,0" Stretch="Uniform"/>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="26"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                <StackPanel Grid.Column="1">
+                <!-- Story 1 -->
+                <Image Grid.Column="0" Grid.Row="1" Height="40" Source="/Assets/eyca01.gif" Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Stretch="None"/>
+                <StackPanel Grid.Column="1" Grid.Row="1">
+                    <TextBlock Text="Return to Dereth - Forever Free" 
+                        FontWeight="Bold" FontFamily="Arial"
+                        FontSize="13.3" 
+                        TextDecorations="Underline"
+                        Cursor="Hand">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <!-- Default color -->
+                                <Setter Property="Foreground" Value="#FFFFCC"/>
+                                <Style.Triggers>
+                                    <!-- Hover color -->
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#CC9900"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock
+                        FontSize="13.3" FontFamily="Arial" FontWeight="Normal"
+                        Foreground="#CC9900" 
+                        TextWrapping="Wrap" 
+                        Margin="0,0,0,0" 
+                        Text="After years of loud, noisy, complaining fans, Asheron's Call lives again. Thanks to passionate fans and community-driven emulation, players can once more explore Dereth exactly as they remember it - for free, forever. No subscriptions, no paywalls, just pure adventure. Whether you're rekindling old memories or discovering the magic for the first time, the world of Asheron's Call awaits, hosted on fully emulated servers maintained by the community that refused to let it fade away."
+                        Cursor="IBeam"/>
+                </StackPanel>
+
+                <!-- Story 2 -->
+                <Image Grid.Column="0" Grid.Row="3" Width="40" Height="40" Source="/Assets/eyca02.gif" Margin="0,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Stretch="None"/>
+                <StackPanel Grid.Column="1" Grid.Row="3">
                     <TextBlock Text="AC Feedback Form" 
-                               FontWeight="Bold" 
-                               FontSize="14" 
-                               Foreground="#FFFFCC" 
-                               TextDecorations="Underline"/>
-                    <TextBlock Text="To help our player community better communicate all comments and concerns you might have regarding Asheron's Call, we have established a new online feedback form."
-                               FontSize="12" 
-                               Foreground="#CC9900" 
-                               TextWrapping="Wrap" 
-                               Margin="0,5,0,0"/>
+                        FontWeight="Bold" FontFamily="Arial"
+                        FontSize="13.3" 
+                        TextDecorations="Underline"
+                        Cursor="Hand">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <!-- Default color -->
+                                <Setter Property="Foreground" Value="#FFFFCC"/>
+                                <Style.Triggers>
+                                    <!-- Hover color -->
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#CC9900"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock
+                        FontSize="13.3" FontFamily="Arial" FontWeight="Normal"
+                        Foreground="#CC9900" 
+                        TextWrapping="Wrap" 
+                        Margin="0,0,0,0" 
+                        Text="To help our player community better communicate all comments and concerns you might have regarding Asheron's Call, we have established a new online feedback form."
+                        Cursor="IBeam"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Server Selection Section -->
-        <Border Grid.Row="3" Margin="20,10,20,10" Padding="20" Grid.Column="1">
-            <StackPanel>
-                <TextBlock Text="Choose a World to Enter" 
-                           FontWeight="Bold" 
-                           FontSize="16" 
-                           Foreground="White" 
-                           Margin="0,0,0,10"/>
-                <Rectangle Grid.ColumnSpan="2" 
-                   Height="1"
-                   Fill="#CC9900"
-                   VerticalAlignment="Bottom" 
-                   Margin="0,5,0,0"/>
+        <!-- Right Column (Server Selection) -->
+        <Border Grid.Row="2" Margin="0,0,0,0" Padding="0,0" Grid.Column="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
 
-                <TextBlock Text="If you are new, choose a world at the top of the list. Remember what world you enter -- your game character will live there!"
-                           FontSize="12" 
-                           Foreground="#CC9900" 
-                           TextWrapping="Wrap" 
-                           Margin="0,0,0,15"/>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="18px"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="28px"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="46px"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.ColumnSpan="2" Grid.Row="1" Margin="0,0,0,0">
+                    <TextBlock Text="Choose a World to Enter" 
+                        FontFamily="Arial"
+                        FontWeight="ExtraBold" 
+                        FontSize="16" 
+                        Foreground="White"
+                        Margin="0,0,0,0"
+                        Cursor="IBeam"/>
 
-                <!-- Server List Header -->
-                <Grid Margin="0,0,0,10">
+                    <Rectangle  
+                        Height=".8"
+                        Fill="#996600"
+                        VerticalAlignment="Bottom" 
+                        Margin="0,0,0,0"/>
+
+                    <TextBlock Text="If you are new, choose a world at the top of the list. Remember what world you enter -- your game character will live there!"
+                        FontSize="13.3" FontFamily="Arial" FontWeight="Normal" 
+                        Foreground="#CC9900" 
+                        TextWrapping="Wrap"
+                        Margin="0,0,0,0"
+                        Cursor="IBeam"/>
+                </StackPanel>
+
+                <Grid Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2" Margin="0,0,0,0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="48px"></ColumnDefinition>
+                        <ColumnDefinition Width="5px"></ColumnDefinition>
+                        <ColumnDefinition Width="177px"></ColumnDefinition>
+                        <ColumnDefinition Width="10px"></ColumnDefinition>
+                        <ColumnDefinition Width="147px"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="12px"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Table Header -->
+                    <TextBlock Grid.Column="0" Grid.Row="0"
+                        Text="Players" 
+                        FontSize="13.3" FontFamily="Arial"
+                        Foreground="#CC9900"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,0,0"
+                        Cursor="IBeam"/>
+                    <TextBlock Grid.Column="2" Grid.Row="0" 
+                        Text="Game Worlds" 
+                        FontSize="13.3" FontFamily="Arial" FontWeight="Bold"
+                        Foreground="White"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,0"
+                        Cursor="IBeam"/>
+                    <TextBlock Grid.Column="4" Grid.Row="0"
+                        Text="{Binding TotalPopulation, StringFormat='(Population: {0})', FallbackValue='(Population: 0)'}" 
+                        FontSize="13.3" FontFamily="Arial"
+                        Foreground="#CC9900"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,0"
+                        Cursor="IBeam"/>
+                    <Rectangle Grid.ColumnSpan="5"
+                        Height="1" 
+                        Fill="#996600" 
+                        VerticalAlignment="Bottom" Margin="0,16,-3,0"/>
 
-                    <StackPanel Orientation="Horizontal">
-                    <TextBlock Grid.Column="0"
-                               Text="Players " 
-                               FontSize="14" FontWeight="Bold"
-                               Foreground="#CC9900"/>
-                    <TextBlock Grid.Column="0" 
-                               Text="Game Worlds" 
-                               FontSize="14" FontWeight="Bold"
-                               Foreground="White"/>
-                    </StackPanel>
+                    <ScrollViewer Height="200" VerticalScrollBarVisibility="Auto" Margin="0,0,5,0" Grid.ColumnSpan="5" Grid.Row="2">
+                        <ItemsControl ItemsSource="{Binding Servers}" Padding="0,0,0,0" Margin="0,0,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="48px"></ColumnDefinition>
+                                            <ColumnDefinition Width="5px"></ColumnDefinition>
+                                            <ColumnDefinition Width="177px"></ColumnDefinition>
+                                            <ColumnDefinition Width="10px"></ColumnDefinition>
+                                            <ColumnDefinition Width="147px"></ColumnDefinition>
+                                        </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Column="1" 
-                               Text="{Binding TotalPopulation, StringFormat='(Population: {0})'}" 
-                               FontSize="14" 
-                               Foreground="#CC9900"/>
+                                        <TextBlock Grid.Column="0" 
+                                                Text="{Binding PlayerCount}" 
+                                                FontSize="13.3" FontFamily="Arial" FontWeight="Bold"
+                                                Foreground="#CC9900" 
+                                                HorizontalAlignment="Right"
+                                                Margin="0,0,0,0"
+                                                Cursor="IBeam"/>
 
-                    <!-- Golden line -->
-                    <Rectangle Grid.ColumnSpan="2" 
-                               Height="1" 
-                               Fill="#CC9900" 
-                               VerticalAlignment="Bottom" 
-                               Margin="0,5,0,0"/>
+                                        <TextBlock Grid.Column="2"
+                                                Text="{Binding DisplayName}"
+                                                TextDecorations="Underline"
+                                                FontSize="13.3" FontFamily="Arial" FontWeight="Bold"                                                     
+                                                HorizontalAlignment="Left"                                                
+                                                Cursor="Hand"
+                                                MouseLeftButtonUp="Server_Click">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <!-- Default color -->
+                                                    <Setter Property="Foreground" Value="#FFFFCC"/>
+                                                    <Style.Triggers>
+                                                        <!-- Hover color -->
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
                 </Grid>
-
-                <!-- Server List -->
-                <ScrollViewer Height="200" VerticalScrollBarVisibility="Auto">
-                    <ItemsControl ItemsSource="{Binding Servers}" Padding="25,0,0,0">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Grid Margin="0,2,0,2">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <TextBlock Grid.Column="0" 
-                                               Text="{Binding PlayerCount}" 
-                                               FontSize="12" 
-                                               Foreground="#CC9900" 
-                                               Width="30" 
-                                               HorizontalAlignment="Left"/>
-
-                                    <TextBlock Grid.Column="1" 
-                                               Text="{Binding DisplayName}" 
-                                               FontSize="12" 
-                                               Foreground="#FFFFCC" 
-                                               TextDecorations="Underline" 
-                                               Cursor="Hand"
-                                               MouseLeftButtonUp="Server_Click"/>
-                                </Grid>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
-            </StackPanel>
+            </Grid>
         </Border>
 
         <!-- Footer Navigation -->
-        <StackPanel Grid.Row="5"  Grid.Column="1"
-                    Orientation="Horizontal" 
-                    HorizontalAlignment="Center" 
-                    VerticalAlignment="Center">
+        <Border Grid.Row="3" Margin="0,0,0,0" Padding="0,0" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="223px"></ColumnDefinition>
+                    <ColumnDefinition Width="63px"></ColumnDefinition>
+                    <ColumnDefinition Width="16px"></ColumnDefinition>
+                    <ColumnDefinition Width="99px"></ColumnDefinition>
+                    <ColumnDefinition Width="16px"></ColumnDefinition>
+                    <ColumnDefinition Width="74px"></ColumnDefinition>
+                    <ColumnDefinition Width="16px"></ColumnDefinition>
+                    <ColumnDefinition Width="46px"></ColumnDefinition>
+                    <ColumnDefinition Width="16px"></ColumnDefinition>
+                    <ColumnDefinition Width="23px"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+                
+                <!-- Game Help link -->
+                <TextBlock Grid.Column="1" Grid.Row="1"
+                    Text="Game Help" 
+                    FontSize="12" FontFamily="Arial" FontWeight="Bold"
+                    Foreground="#CC9900" 
+                    TextDecorations="Underline" 
+                    Cursor="Hand" 
+                    Margin="0,0,0,0"
+                    MouseLeftButtonUp="GameHelp_Click"/>
 
-            <TextBlock Text="Game Help" 
-                       FontSize="12" 
-                       Foreground="#CC9900" 
-                       TextDecorations="Underline" 
-                       Cursor="Hand" 
-                       Margin="0,0,20,0"
-                       MouseLeftButtonUp="GameHelp_Click"/>
+                <!-- Member Services link -->
+                <TextBlock Grid.Column="3" Grid.Row="5"
+                    Text="Member Services" 
+                    FontSize="12" FontFamily="Arial" FontWeight="Bold"
+                    Foreground="#CC9900" 
+                    TextDecorations="Underline" 
+                    Cursor="Hand" 
+                    Margin="0,0,0,0"
+                    MouseLeftButtonUp="MemberServices_Click"/>
 
-            <TextBlock Text="Member Services" 
-                       FontSize="12" 
-                       Foreground="#CC9900" 
-                       TextDecorations="Underline" 
-                       Cursor="Hand" 
-                       Margin="0,0,20,0"
-                       MouseLeftButtonUp="MemberServices_Click"/>
+                <!-- Subscription link -->
+                <TextBlock Grid.Column="5" Grid.Row="5"
+                    Text="Subscription" 
+                    FontSize="12" FontFamily="Arial" FontWeight="Bold"
+                    Foreground="#CC9900" 
+                    TextDecorations="Underline" 
+                    Cursor="Hand" 
+                    Margin="0,0,0,0"
+                    MouseLeftButtonUp="Subscription_Click"/>
 
-            <TextBlock Text="Subscription" 
-                       FontSize="12" 
-                       Foreground="#CC9900" 
-                       TextDecorations="Underline" 
-                       Cursor="Hand" 
-                       Margin="0,0,20,0"
-                       MouseLeftButtonUp="Subscription_Click"/>
+                <!-- Website link -->
+                <TextBlock Grid.Column="7" Grid.Row="5"
+                    Text="Website" 
+                    FontSize="12" FontFamily="Arial" FontWeight="Bold"
+                    Foreground="#CC9900" 
+                    TextDecorations="Underline" 
+                    Cursor="Hand" 
+                    Margin="0,0,0,0"
+                    MouseLeftButtonUp="Website_Click"/>
 
-            <TextBlock Text="Website" 
-                       FontSize="12" 
-                       Foreground="#CC9900" 
-                       TextDecorations="Underline" 
-                       Cursor="Hand" 
-                       Margin="0,0,20,0"
-                       MouseLeftButtonUp="Website_Click"/>
-
-            <TextBlock Text="Exit" 
-                       FontSize="12" 
-                       Foreground="#CC9900" 
-                       TextDecorations="Underline" 
-                       Cursor="Hand"
-                       MouseLeftButtonUp="Exit_Click"/>
-        </StackPanel>
+                <!-- Exit link -->
+                <TextBlock Grid.Column="9" Grid.Row="5"
+                    Text="Exit" 
+                    FontSize="12" FontFamily="Arial" FontWeight="Bold"
+                    Foreground="#CC9900" 
+                    TextDecorations="Underline" 
+                    Cursor="Hand" 
+                    Margin="0,0,0,0"
+                    MouseLeftButtonUp="Exit_Click"/>
+            </Grid>
+        </Border>
     </Grid>
 </Window>
 

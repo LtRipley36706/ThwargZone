@@ -24,20 +24,28 @@
     <None Remove="Assets\BANNERAD.gif" />
     <None Remove="Assets\bar.gif" />
     <None Remove="Assets\bg_game.gif" />
+    <None Remove="Assets\Bitmap100.bmp" />
+    <None Remove="Assets\Bitmap1166.bmp" />
+    <None Remove="Assets\Bitmap2614.bmp" />
+    <None Remove="Assets\Bitmap2615.bmp" />
+    <None Remove="Assets\Bitmap2663.bmp" />
     <None Remove="Assets\bk_arrow.gif" />
     <None Remove="Assets\CastleBackground.jpg" />
     <None Remove="Assets\chat.gif" />
     <None Remove="Assets\clear.gif" />
     <None Remove="Assets\Combined.gif" />
+    <None Remove="Assets\DEF125X125AD.gif" />
     <None Remove="Assets\dnlds.gif" />
     <None Remove="Assets\eyca01.gif" />
     <None Remove="Assets\eyca02.gif" />
     <None Remove="Assets\eyca03.gif" />
     <None Remove="Assets\gamingzone.gif" />
+    <None Remove="Assets\gamingzone01.gif" />
     <None Remove="Assets\GamingZoneLogo.gif" />
     <None Remove="Assets\HDGC0002_C6.GIF" />
     <None Remove="Assets\head.gif" />
     <None Remove="Assets\Icon15.ico" />
+    <None Remove="Assets\Icon16.ico" />
     <None Remove="Assets\logo.gif" />
     <None Remove="Assets\menucurv.gif" />
     <None Remove="Assets\MSN_Gaming_Zone_logo.jpg" />
@@ -52,6 +60,7 @@
     <None Remove="Assets\PvP_Background.bmp" />
     <None Remove="Assets\splash.gif" />
     <None Remove="Assets\stories.gif" />
+    <None Remove="Assets\sumark.gif" />
     <None Remove="Assets\ThwargLogo.ico" />
     <None Remove="Assets\tips.gif" />
     <None Remove="Assets\turbinelogo.gif" />
@@ -70,11 +79,17 @@
     <Resource Include="Assets\BANNERAD.gif" />
     <Resource Include="Assets\bar.gif" />
     <Resource Include="Assets\bg_game.gif" />
+    <Resource Include="Assets\Bitmap100.bmp" />
+    <Resource Include="Assets\Bitmap1166.bmp" />
+    <Resource Include="Assets\Bitmap2614.bmp" />
+    <Resource Include="Assets\Bitmap2615.bmp" />
+    <Resource Include="Assets\Bitmap2663.bmp" />
     <Resource Include="Assets\bk_arrow.gif" />
     <Resource Include="Assets\CastleBackground.jpg" />
     <Resource Include="Assets\chat.gif" />
     <Resource Include="Assets\clear.gif" />
     <Resource Include="Assets\Combined.gif" />
+    <Resource Include="Assets\DEF125X125AD.gif" />
     <Resource Include="Assets\dnlds.gif" />
     <Resource Include="Assets\eyca01.gif" />
     <Resource Include="Assets\eyca02.gif" />
@@ -82,16 +97,19 @@
     <Resource Include="Assets\gamingzone.gif">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Assets\gamingzone01.gif" />
     <Resource Include="Assets\GamingZoneLogo.gif" />
     <Resource Include="Assets\HDGC0002_C6.GIF" />
     <Resource Include="Assets\head.gif" />
     <Resource Include="Assets\Icon15.ico" />
+    <Resource Include="Assets\Icon16.ico" />
     <Resource Include="Assets\logo.gif" />
     <Resource Include="Assets\menucurv.gif" />
     <Resource Include="Assets\MSN_Gaming_Zone_logo.jpg" />
     <Resource Include="Assets\news.gif" />
     <Resource Include="Assets\newwin.gif" />
     <Resource Include="Assets\nwsltr.gif" />
+    <Resource Include="Assets\Bitmap2614_PK.bmp" />
     <Resource Include="Assets\Play.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -112,6 +130,7 @@
     </Resource>
     <Resource Include="Assets\splash.gif" />
     <Resource Include="Assets\stories.gif" />
+    <Resource Include="Assets\sumark.gif" />
     <Resource Include="Assets\ThwargLogo.ico" />
     <Resource Include="Assets\tips.gif" />
     <Resource Include="Assets\turbinelogo.gif" />
